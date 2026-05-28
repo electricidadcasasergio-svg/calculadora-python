@@ -22,4 +22,13 @@ def test_multiplicar():
     assert multiplicar(0, 99) == 0
 
 
-# TODO: faltan pruebas para dividir()
+def test_dividir():
+    assert dividir(10, 2) == 5.0
+    assert dividir(-9, 3) == -3.0
+    assert dividir(7, 2) == 3.5
+
+
+def test_dividir_entre_cero():
+    import pytest
+    with pytest.raises(ValueError, match="No se puede dividir entre cero"):
+        dividir(5, 0)
